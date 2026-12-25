@@ -8,7 +8,7 @@ description: "chainId, RPC, explorer, native currency settings for connecting to
 | Parameter | Value |
 |---|---|
 | **Chain name** | BiniChain |
-| **Chain ID** | (pending mainnet) |
+| **Chain ID** | `837291` (`0xcc6ab`) |
 | **RPC URL** | https://rpc.binibit.com |
 | **WebSocket URL** | wss://rpc.binibit.com (when published) |
 | **Block explorer** | https://scan.binibit.com |
@@ -21,7 +21,7 @@ description: "chainId, RPC, explorer, native currency settings for connecting to
 await window.ethereum.request({
   method: "wallet_addEthereumChain",
   params: [{
-    chainId: "0x...",                        // hex of chainId
+    chainId: "0xcc6ab",                     // 837291 in hexadecimal
     chainName: "BiniChain",
     nativeCurrency: {
       name: "BINI",
@@ -34,7 +34,7 @@ await window.ethereum.request({
 });
 ```
 
-Once finalized, the chain will be addable via [chainlist.org](https://chainlist.org) (community list) for easy click-to-add.
+You can also [add BiniChain through Chainlist](https://chainlist.org/chain/837291) and view its public RPC list.
 
 ## ethers.js
 
@@ -52,7 +52,7 @@ console.log("Connected to:", network.name, "chainId:", network.chainId);
 import { createPublicClient, http } from "viem";
 
 const biniChain = {
-  id: /* chainId */,
+  id: 837291,
   name: "BiniChain",
   nativeCurrency: { name: "BINI", symbol: "BINI", decimals: 18 },
   rpcUrls: { default: { http: ["https://rpc.binibit.com"] } },
@@ -73,7 +73,7 @@ module.exports = {
   networks: {
     binichain: {
       url: "https://rpc.binibit.com",
-      chainId: /* chainId */,
+      chainId: 837291,
       accounts: [process.env.PRIVATE_KEY],
     },
   },
@@ -93,9 +93,7 @@ binichain = { key = "...", url = "https://scan.binibit.com/api" }
 
 ## Sandbox / testnet
 
-During the sandbox phase, contracts have been deployed on **Base Sepolia** (chainId 84532) for development and testing. See [BaiDEX → Contracts](/baidex/contracts) for testnet addresses.
-
-The BiniChain mainnet RPC and chainId values will be published as part of the v2.x rollout.
+Legacy sandbox contracts were deployed on **Base Sepolia** (chain ID `84532`) for development and testing. See [BaiDEX → Contracts](/baidex/contracts) for testnet addresses.
 
 ## Related
 

@@ -17,8 +17,12 @@ description: "EVM Layer 1 with BINI as native gas. Hosts BaiDEX, AgentT Launchpa
 | Native gas token | BINI |
 | RPC | https://rpc.binibit.com |
 | Block explorer | https://scan.binibit.com |
-| Chain ID | (to be confirmed by chain team) |
+| Chain ID | `837291` (`0xcc6ab`) |
 | Block time | (to be confirmed by chain team) |
+
+<Card title="Add BiniChain to your wallet" icon="wallet" href="https://chainlist.org/chain/837291">
+  Open BiniChain on Chainlist to connect your wallet or view the public RPC list.
+</Card>
 
 BiniChain hosts:
 
@@ -105,13 +109,13 @@ const blockNumber = await provider.getBlockNumber();
 console.log("Latest block:", blockNumber);
 ```
 
-Add BiniChain to MetaMask (when chainId is finalized):
+Add BiniChain to MetaMask:
 
 ```javascript
 await window.ethereum.request({
   method: "wallet_addEthereumChain",
   params: [{
-    chainId: "0x...",                              // hex of chainId
+    chainId: "0xcc6ab",                           // 837291 in hexadecimal
     chainName: "BiniChain",
     nativeCurrency: { name: "BINI", symbol: "BINI", decimals: 18 },
     rpcUrls: ["https://rpc.binibit.com"],
